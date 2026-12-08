@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prismly — Evidence-first project clarity</title>
+<style>
+:root{--bg:#f5f6fb;--paper:#fff;--ink:#18213a;--muted:#68738a;--line:#e5e8f0;--violet:#6555db;--violet2:#f0edff;--green:#16845e;--greenbg:#e8f7f0;--amber:#a7650b;--amberbg:#fff4df;--red:#b33c50;--redbg:#fff0f2;--blue:#4268c9;--bluebg:#edf2ff;--shadow:0 12px 35px #2630520d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1320px;margin:auto;padding:22px 26px 45px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:22px;letter-spacing:-.8px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#8274f4,#4d3fc3);color:white;display:grid;place-items:center;font-weight:900;box-shadow:0 7px 18px #6555db44}.brand em{font-style:normal;color:var(--violet)}.header-actions{display:flex;gap:8px;align-items:center}.local{font-size:11px;color:var(--muted);padding:8px 11px;background:#fff;border:1px solid var(--line);border-radius:30px}
+.hero{background:linear-gradient(110deg,#211d4e,#4b3eaa 64%,#7869eb);color:white;border-radius:22px;padding:27px 31px;margin-bottom:20px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff26;border-radius:50%;right:7%;top:-155px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:#c9c3ff;font-weight:800}.hero h1{font-size:clamp(25px,3.7vw,38px);line-height:1.12;letter-spacing:-1.3px;margin:8px 0}.hero p{margin:0;color:#e1ddff;max-width:760px;font-size:13px}.hero .promise{margin-top:14px;display:inline-flex;padding:7px 11px;border-radius:30px;border:1px solid #ffffff32;background:#ffffff14;font-size:10px}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:18px;align-items:start}.side,.main{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.side{padding:17px;position:sticky;top:14px}.side-title{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:#9299ab;font-weight:800;margin:2px 0 12px}.nav{display:flex;align-items:center;gap:10px;padding:10px;border-radius:11px;color:#7b8498;font-size:12px;margin:3px 0}.nav .n{width:26px;height:26px;border-radius:8px;background:#f0f1f6;display:grid;place-items:center;font-size:10px;font-weight:800}.nav.active{background:var(--violet2);color:#4e40bd;font-weight:750}.nav.active .n{background:var(--violet);color:white}.nav.done{color:var(--green)}.side-info{margin-top:20px;padding:12px;border-radius:12px;background:#f3f9f7;color:#62716c;font-size:11px}.side-info b{display:block;color:#234c3d;margin-bottom:3px}
+.main{padding:23px;min-height:540px}.head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px}.head h2{margin:0 0 4px;font-size:19px;letter-spacing:-.5px}.sub{margin:0;color:var(--muted);font-size:12px}.pill{font-size:10px;font-weight:800;padding:6px 9px;border-radius:20px;background:var(--violet2);color:#5849c7;white-space:nowrap}
+label{display:block;font-size:12px;font-weight:750;margin:14px 0 6px;color:#34405b}input,textarea,select{width:100%;padding:11px 12px;border:1px solid #dfe3ec;border-radius:10px;background:#fcfcff;color:var(--ink);outline:none}input:focus,textarea:focus,select:focus{border-color:#8a7df0;box-shadow:0 0 0 3px #6555db17;background:white}textarea{min-height:145px;resize:vertical;line-height:1.55}.mini{min-height:72px}.hint{font-size:10px;color:#929aab;margin-top:5px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.btn{padding:10px 14px;border-radius:10px;font-size:11px;font-weight:800;transition:.15s}.btn:hover{transform:translateY(-1px)}.primary{background:linear-gradient(120deg,#7869ed,#5545ce);color:#fff;box-shadow:0 6px 15px #6555db32}.soft{background:var(--violet2);color:#5748c8}.plain{background:#f1f3f7;color:#59647a}.linebtn{background:#fff;border:1px solid var(--line);color:#59647a}.danger{background:var(--redbg);color:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.type{border:1px solid var(--line);border-radius:11px;background:white;text-align:left;padding:10px;color:#667087}.type b{display:block;color:#2b3650;font-size:11px}.type span{font-size:18px;display:block;margin-bottom:4px}.type small{font-size:9px}.type.selected{border-color:#887cf0;background:#f8f6ff;box-shadow:0 0 0 2px #6555db13}
+.hidden{display:none!important}.progress{height:5px;border-radius:20px;background:#f0f1f6;margin:14px 0 17px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,#6959df,#53c6a7);transition:.3s}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:13px 0}.stat{border:1px solid var(--line);border-radius:11px;padding:11px;background:#fbfbfe}.stat strong{display:block;font-size:20px;letter-spacing:-.7px}.stat span{font-size:9px;color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 12px}.tab{padding:8px 10px;border-radius:9px;background:#f2f3f7;color:#657087;font-size:10px;font-weight:800}.tab.active{background:var(--violet2);color:#5546c8}
+.stack{display:grid;gap:8px}.req{border:1px solid var(--line);border-radius:12px;padding:11px;display:grid;grid-template-columns:1fr auto;gap:9px;animation:fade .2s}.req-main{min-width:0}.req textarea{min-height:48px;font-size:12px;padding:7px 9px}.req-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 6px}.tag{font-size:9px;font-weight:850;border-radius:20px;padding:4px 7px}.tag.explicit{background:var(--greenbg);color:var(--green)}.tag.inferred{background:var(--bluebg);color:var(--blue)}.tag.unknown{background:var(--amberbg);color:var(--amber)}.tag.conflict{background:var(--redbg);color:var(--red)}.tag.resolved{background:#eef0f4;color:#59647a}.source{font-size:10px;color:#707b91;padding:7px 9px;background:#f7f8fb;border-left:2px solid #a99ff5;border-radius:0 7px 7px 0;margin-top:6px}.req-actions{display:flex;gap:5px;align-items:flex-start}.tiny{font-size:9px;padding:6px 7px;border-radius:7px;background:#f1f3f7;color:#677187}
+.readiness{border:1px solid var(--line);border-radius:13px;padding:14px;margin:12px 0;background:#fcfcff}.ready-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eff0f4}.ready-row:last-child{border:0}.ready-row b{font-size:12px}.ready-row small{display:block;color:var(--muted);font-size:10px}.status{font-size:9px;font-weight:850;padding:5px 8px;border-radius:20px;white-space:nowrap}.ok{background:var(--greenbg);color:var(--green)}.warn{background:var(--amberbg);color:var(--amber)}.block{background:var(--redbg);color:var(--red)}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}.qtop{display:flex;justify-content:space-between;gap:8px;align-items:center}.qtop b{font-size:12px}.qcard p{font-size:11px;color:#68738a;margin:7px 0}.qcard input{padding:9px;font-size:11px}.qcard select{font-size:11px;padding:8px}
+.briefbox{border:1px solid #e7e3ff;background:#fbfaff;padding:14px;border-radius:12px}.briefbox textarea{min-height:330px;font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;background:white}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}.compare textarea{min-height:140px}.change{padding:10px;border-radius:10px;background:#fafbfe;border:1px solid var(--line);font-size:11px;margin:6px 0}.empty{padding:20px;text-align:center;border:1px dashed #dfe3ec;border-radius:11px;color:#8b93a5;font-size:11px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,18px);opacity:0;background:#202641;color:white;padding:10px 15px;border-radius:30px;font-size:11px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{display:flex;justify-content:space-between;gap:10px;color:#929aab;font-size:10px;margin:18px 3px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static}.side nav{display:grid;grid-template-columns:repeat(3,1fr)}.nav{font-size:10px;padding:7px}}
+@media(max-width:570px){.app{padding:13px}.hero{padding:22px}.main{padding:16px}.side{padding:12px}.summary{grid-template-columns:repeat(2,1fr)}.types{grid-template-columns:repeat(2,1fr)}.grid2,.compare{grid-template-columns:1fr}.head{display:block}.pill{display:inline-block;margin-top:8px}}
+</style></head>
+<body><div class="app">
+<header><div class="brand"><div class="logo">P</div>prismly<em>.</em></div><div class="header-actions"><span class="local">● Local-first workspace</span><button class="btn linebtn" id="exportData">Export project data</button></div></header>
+<section class="hero"><div class="eyebrow">Evidence-first requirement clarity</div><h1>Make the unclear visible.<br>Before it becomes a problem.</h1><p>Prismly turns incomplete requests into traceable requirements, useful questions and safer project decisions. It separates what was said from what is guessed — so nobody mistakes an assumption for an agreement.</p><div class="promise">✦ Evidence before assumptions · Decisions before commitments</div></section>
+<div class="layout">
+<aside class="side"><div class="side-title">Your workflow</div><nav>
+<div class="nav active" data-nav="1"><span class="n">01</span> Source request</div>
+<div class="nav" data-nav="2"><span class="n">02</span> Evidence review</div>
+<div class="nav" data-nav="3"><span class="n">03</span> Resolve decisions</div>
+<div class="nav" data-nav="4"><span class="n">04</span> Readiness gate</div>
+<div class="nav" data-nav="5"><span class="n">05</span> Brief & changes</div>
+</nav><div class="side-info"><b>🔒 Private by design</b>This version analyses text in your browser. It does not upload your request or require an AI API.</div></aside>
+<main class="main">
+<section id="page1">
+<div class="head"><div><h2>Start with the original request</h2><p class="sub">Use the client's exact words whenever possible. Context can be added separately.</p></div><span class="pill">STEP 1 / 5</span></div>
+<label>Project type</label><div class="types" id="types">
+<button class="type selected" data-kind="Website / software"><span>💻</span><b>Website / software</b><small>Digital products</small></button>
+<button class="type" data-kind="Design / creative"><span>🎨</span><b>Design / creative</b><small>Visual work</small></button>
+<button class="type" data-kind="Business service"><span>🤝</span><b>Business service</b><small>Client services</small></button>
+<button class="type" data-kind="Event"><span>🎪</span><b>Event</b><small>Planning</small></button>
+<button class="type" data-kind="Research / academic"><span>🔎</span><b>Research / academic</b><small>Study projects</small></button>
+<button class="type" data-kind="Other"><span>✨</span><b>Other</b><small>Any request</small></button></div>
+<label for="projectTitle">Project name (optional)</label><input id="projectTitle" placeholder="e.g. Online store for a clothing brand">
+<label for="source">Original request *</label><textarea id="source" placeholder="Paste the client's message, email, assignment brief, or rough request here..."></textarea><div class="hint">Keep the original wording intact. Prismly will preserve evidence snippets from this text.</div>
+<label for="context">Additional context (optional)</label><textarea id="context" class="mini" placeholder="Background or details discussed separately. Avoid mixing assumptions with confirmed facts."></textarea>
+<div class="btnrow"><button class="btn primary" id="analyse">Analyse request →</button><button class="btn plain" id="sample">Load realistic example</button><button class="btn linebtn" id="clear">Clear</button></div>
+</section>
+<section id="page2" class="hidden">
+<div class="head"><div><h2>Evidence & requirement review</h2><p class="sub">Every explicit finding points back to source text. Inferences are suggestions, never facts.</p></div><span class="pill">STEP 2 / 5</span></div>
+<div class="progress"><div style="width:40%"></div></div>
+<div class="summary"><div class="stat"><strong id="countExplicit">0</strong><span>Explicit statements</span></div><div class="stat"><strong id="countUnknown">0</strong><span>Open questions</span></div><div class="stat"><strong id="countAmbig">0</strong><span>Ambiguities</span></div><div class="stat"><strong id="countConflict">0</strong><span>Possible conflicts</span></div></div>
+<div class="tabs" id="reqTabs"><button class="tab active" data-filter="all">All findings</button><button class="tab" data-filter="explicit">Explicit</button><button class="tab" data-filter="inferred">Inferred</button><button class="tab" data-filter="unknown">Unknown</button><button class="tab" data-filter="conflict">Conflict checks</button></div>
+<div id="requirements" class="stack"></div>
+<div class="btnrow"><button class="btn primary" id="toQuestions">Prioritise questions →</button><button class="btn linebtn" id="backSource">← Edit source</button><button class="btn soft" id="addRequirement">+ Add requirement</button></div>
+</section>
+<section id="page3" class="hidden">
+<div class="head"><div><h2>Resolve what matters</h2><p class="sub">Answer, mark as not applicable, or leave open. Unanswered items remain visible in the brief.</p></div><span class="pill">STEP 3 / 5</span></div>
+<div class="progress"><div style="width:60%"></div></div><div id="questionList"></div>
+<div class="btnrow"><button class="btn primary" id="toGate">Check commitment readiness →</button><button class="btn linebtn" id="backEvidence">← Back to evidence</button><button class="btn soft" id="addQuestion">+ Add my own question</button></div>
+</section>
+<section id="page4" class="hidden">
+<div class="head"><div><h2>Commitment safety gate</h2><p class="sub">Readiness depends on the decision you're making. One critical unknown can block a fixed commitment.</p></div><span class="pill">STEP 4 / 5</span></div>
+<div class="progress"><div style="width:80%"></div></div>
+<label for="gateChoice">What are you trying to do?</label><select id="gateChoice"><option value="discuss">Have an initial discussion</option><option value="estimate">Prepare an estimate</option><option value="commit">Commit to scope, price and deadline</option></select>
+<div id="gateReport" class="readiness"></div>
+<div class="btnrow"><button class="btn primary" id="toBrief">Build traceable brief →</button><button class="btn linebtn" id="backQuestions">← Back to decisions</button></div>
+</section>
+<section id="page5" class="hidden">
+<div class="head"><div><h2>Your traceable project brief</h2><p class="sub">Editable, exportable and explicit about what is still unresolved.</p></div><span class="pill">STEP 5 / 5</span></div>
+<div class="progress"><div style="width:100%"></div></div>
+<div class="tabs"><button class="tab active" id="briefTab">Project brief</button><button class="tab" id="changeTab">Scope change comparison</button></div>
+<div id="briefView"><div class="briefbox"><label for="briefText" style="margin-top:0">Editable brief</label><textarea id="briefText"></textarea></div><div class="btnrow"><button class="btn primary" id="downloadBrief">↓ Download brief</button><button class="btn soft" id="copyBrief">Copy</button><button class="btn plain" id="printBrief">Print</button><button class="btn linebtn" id="saveLocal">Save in this browser</button></div></div>
+<div id="changeView" class="hidden"><p class="sub">Paste a new client message to compare it against the original request. This first-pass comparison uses transparent phrase matching; review every result.</p><label for="newMessage">New or updated client message</label><textarea id="newMessage" placeholder="Paste the new message here..."></textarea><div class="btnrow"><button class="btn primary" id="compare">Compare changes</button></div><div id="changeResults"></div></div>
+<div class="btnrow"><button class="btn linebtn" id="restart">Start another project ↺</button></div>
+</section>
+</main></div>
+<footer><span>prismly. · Evidence-first project clarity</span><span>Prototype v3 · Rule-based, local-first analysis</span></footer></div><div class="toast" id="toast">Saved</div>
+<script>
+const $=id=>document.getElementById(id);
+let kind='Website / software',filter='all',reqs=[],questions=[],originalText='',projectContext='',savedBrief='';
+const rules=[
+{name:'Budget / commercial limit',group:'commercial',rx:/\b(budget|cost|price|fee|spend|₹|rs\.?|inr|\$|€|quote|quotation)\b/i,q:'What budget range or commercial limit should the estimate respect?',priority:5,critical:true},
+{name:'Deadline / timeline',group:'time',rx:/\b(deadline|by \w+day|by \d|launch date|delivery date|within \d+|in \d+ (day|week|month)|tomorrow|next week|next month)\b/i,q:'What is the required delivery or launch date, and is it fixed?',priority:5,critical:true},
+{name:'Target users / audience',group:'scope',rx:/\b(users?|customers?|clients?|audience|visitors?|students?|guests?|participants?)\b/i,q:'Who will use or benefit from the result, and what do they need to do?',priority:4},
+{name:'Deliverables / scope',group:'scope',rx:/\b(website|web app|mobile app|pages?|screens?|features?|modules?|deliverables?|include|must have|provide|create|build|design|develop|organis)\b/i,q:'What exactly must be delivered, and what is explicitly outside the scope?',priority:5,critical:true},
+{name:'Platform / environment',group:'technical',rx:/\b(website|web app|mobile app|android|ios|desktop|browser|platform|wordpress|shopify|host)\b/i,q:'Where should this run, and are there required platforms or technologies?',priority:3},
+{name:'Design / quality standard',group:'quality',rx:/\b(modern|premium|professional|minimal|brand|logo|design|style|look|feel|quality|responsive)\b/i,q:'Can you provide examples or measurable criteria for the expected quality and design?',priority:3},
+{name:'Content / assets',group:'dependency',rx:/\b(content|copy|text|images?|photos?|videos?|logo|assets|data|catalogue|catalog)\b/i,q:'Who will supply the content, data, images and other required assets?',priority:3},
+{name:'Success / acceptance criteria',group:'quality',rx:/\b(success|conversion|sales|leads|traffic|performance|accurate|engagement|goal|objective|acceptance|complete|done)\b/i,q:'What measurable conditions must be met for the work to be accepted as complete?',priority:5,critical:true},
+{name:'Approver / decision owner',group:'governance',rx:/\b(approve|approval|stakeholder|owner|sign.?off|feedback|client|manager)\b/i,q:'Who has authority to approve requirements and sign off the final result?',priority:4},
+{name:'Dependencies / integrations',group:'technical',rx:/\b(payment|gateway|api|integration|third.party|inventory|shipping|delivery|database|existing system)\b/i,q:'Does this depend on an external service, system, supplier or integration?',priority:4},
+{name:'Maintenance / handover',group:'support',rx:/\b(maintain|maintenance|support|hosting|updates?|training|handover|documentation)\b/i,q:'Who will maintain, host and support the deliverable after handover?',priority:2},
+{name:'Security / privacy',group:'risk',rx:/\b(personal data|private|privacy|secure|security|login|password|payment data|sensitive)\b/i,q:'Will personal or sensitive data be handled, and what security or privacy requirements apply?',priority:4}
+];
+const vagues=[
+[/\b(quickly|soon|asap)\b/i,'Timing language is not a specific date or milestone.','Timeline'],
+[/\b(modern|premium|professional|beautiful|attractive)\b/i,'Subjective quality word: define examples or acceptance criteria.','Quality'],
+[/\b(user.?friendly|easy|simple|intuitive)\b/i,'Usability claim: define the user and the task that should be easy.','Usability'],
+[/\b(fast|quick|responsive)\b/i,'Performance wording may have several meanings. Define a measurable threshold.','Performance'],
+[/\b(complete|full|all|everything)\b/i,'Broad scope wording may hide unbounded work. List included deliverables.','Scope'],
+[/\b(best|high.?quality|excellent)\b/i,'Unmeasured quality expectation: agree how it will be evaluated.','Quality'],
+[/\b(etc\.?|and so on|as needed)\b/i,'The list may be incomplete or open-ended.','Scope']
+];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1600)}
+function go(n){for(let i=1;i<=5;i++){$('page'+i).classList.toggle('hidden',i!==n);let nav=document.querySelector(`[data-nav="${i}"]`);nav.classList.toggle('active',i===n);nav.classList.toggle('done',i<n)}window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.type').forEach(b=>b.onclick=()=>{document.querySelectorAll('.type').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');kind=b.dataset.kind});
+$('sample').onclick=()=>{$('projectTitle').value='Online clothing store';$('source').value='Hey! I want a website for my clothing business. It should look premium and modern. Customers should be able to see products and buy online. Need it soon. My budget is not fixed yet. Let me know the cost.';$('context').value='We currently sell through social media. We have product photos but have not selected a payment provider.';toast('Example loaded — analyse it to explore Prismly')};
+$('clear').onclick=()=>{if(confirm('Clear the current request?')){$('projectTitle').value='';$('source').value='';$('context').value='';toast('Cleared')}};
+function addReq(status,text,source,extra={}){reqs.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),status,text,source,...extra})}
+function analyse(){
+ originalText=$('source').value.trim();projectContext=$('context').value.trim();if(!originalText){$('source').focus();toast('Paste the original request first');return}
+ reqs=[];questions=[];const sentences=originalText.split(/(?<=[.!?])\s+|[\n;]+/).map(x=>x.trim()).filter(x=>x.length>5);
+ sentences.forEach(s=>addReq('explicit',s,s));
+ const combined=originalText+' '+projectContext;
+ rules.forEach(r=>{if(!r.rx.test(combined)){addReq('unknown',r.name,'Not specified in the supplied request.',{question:r.q,priority:r.priority,critical:!!r.critical,group:r.group})}});
+ vagues.forEach(([rx,why,label])=>{let m=combined.match(rx);if(m)addReq('inferred',`${label}: ${m[0]} — ${why}`,`Matched wording: "${m[0]}"`,{priority:3})});
+ // Conservative conflict candidates: paired terms are surfaced for review, not declared as confirmed contradictions.
+ const conflictPairs=[
+  {a:/\b(no login|without login|guest checkout)\b/i,b:/\b(account required|must log in|user account|login required)\b/i,label:'Access / account expectations'},
+  {a:/\b(offline|without internet)\b/i,b:/\b(cloud.?only|online only|internet required)\b/i,label:'Connectivity expectations'},
+  {a:/\b(fixed budget|maximum budget|budget cap)\b/i,b:/\b(unlimited budget|no budget limit)\b/i,label:'Budget constraints'},
+  {a:/\b(launch|deliver|complete).{0,30}\b(7 days|one week|tomorrow)\b/i,b:/\b(launch|deliver|complete).{0,30}\b(three months|six months|one year)\b/i,label:'Timeline expectations'}
+ ];
+ conflictPairs.forEach(p=>{if(p.a.test(combined)&&p.b.test(combined))addReq('conflict',`Possible conflict: ${p.label}`,`Both patterns appear in the supplied text. Review the exact statements.`,{priority:5,critical:true})});
+ // detect exact repeated opposite words in source as additional cautious warning
+ const ambiguousCount=reqs.filter(r=>r.status==='inferred').length;
+ questions=reqs.filter(r=>r.status==='unknown').sort((a,b)=>(b.priority||0)-(a.priority||0)).map(r=>({title:r.text,question:r.question,status:'open',answer:'',priority:r.priority||1,critical:!!r.critical,group:r.group}));
+ questions.push({title:'Project boundaries',question:'What is explicitly excluded from this work?',status:'open',answer:'',priority:4,critical:true});
+ questions.push({title:'Change approval',question:'Who can approve changes after the scope is agreed?',status:'open',answer:'',priority:3,critical:false});
+ $('countExplicit').textContent=reqs.filter(r=>r.status==='explicit').length;$('countUnknown').textContent=questions.length;$('countAmbig').textContent=ambiguousCount;$('countConflict').textContent=reqs.filter(r=>r.status==='conflict').length;
+ filter='all';renderReqs();go(2)
+}
+function renderReqs(){
+ document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
+ let arr=reqs.filter(r=>filter==='all'||r.status===filter);
+ $('requirements').innerHTML=arr.length?arr.map(r=>`<div class="req"><div class="req-main"><div class="req-meta"><span class="tag ${r.status}">${r.status.toUpperCase()}</span>${r.priority?`<span class="tag" style="background:#f1f2f6;color:#68738a">Priority ${r.priority}/5</span>`:''}</div><textarea data-edit="${r.id}">${esc(r.text)}</textarea><div class="source">${esc(r.source)}</div></div><div class="req-actions"><button class="tiny" data-remove="${r.id}">Remove</button></div></div>`).join(''):'<div class="empty">No findings in this category.</div>';
+ $('requirements').querySelectorAll('[data-edit]').forEach(t=>t.onchange=()=>{let r=reqs.find(x=>x.id===t.dataset.edit);if(r)r.text=t.value});
+ $('requirements').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{reqs=reqs.filter(x=>x.id!==b.dataset.remove);renderReqs()});
+}
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;renderReqs()});
+$('analyse').onclick=analyse;$('backSource').onclick=()=>go(1);
+$('addRequirement').onclick=()=>{addReq('inferred','New manually added requirement','Added by user');renderReqs();toast('Added — edit the item and mark it accurately')};
+$('toQuestions').onclick=()=>{renderQuestions();go(3)};
+function renderQuestions(){
+ $('questionList').innerHTML=questions.map((q,i)=>`<div class="qcard"><div class="qtop"><b>${esc(q.title)}</b><span class="tag ${q.critical?'conflict':'unknown'}">${q.critical?'HIGH IMPACT':'REVIEW'}</span></div><p>${esc(q.question)}</p><div class="grid2"><select data-qstatus="${i}"><option value="open" ${q.status==='open'?'selected':''}>Still open</option><option value="resolved" ${q.status==='resolved'?'selected':''}>Resolved / confirmed</option><option value="na" ${q.status==='na'?'selected':''}>Not applicable</option></select><input data-qanswer="${i}" value="${esc(q.answer)}" placeholder="Answer / decision / evidence"></div></div>`).join('');
+ $('questionList').querySelectorAll('[data-qstatus]').forEach(s=>s.onchange=()=>questions[+s.dataset.qstatus].status=s.value);
+ $('questionList').querySelectorAll('[data-qanswer]').forEach(s=>s.onchange=()=>questions[+s.dataset.qanswer].answer=s.value);
+}
+$('addQuestion').onclick=()=>{questions.push({title:'My question',question:'What else needs clarification?',status:'open',answer:'',priority:2,critical:false});renderQuestions()};
+$('backEvidence').onclick=()=>go(2);$('toGate').onclick=()=>{renderGate();go(4)};
+function gateData(){
+ const open=questions.filter(q=>q.status==='open');const criticalOpen=questions.filter(q=>q.status==='open'&&q.critical);
+ const explicit=reqs.filter(r=>r.status==='explicit').length;
+ return {open,criticalOpen,explicit};
+}
+function renderGate(){
+ const g=gateData(),choice=$('gateChoice').value;
+ let rows=[],ready=true,headline='';
+ if(choice==='discuss'){headline='Ready for an initial discussion';rows=[['Basic context',g.explicit>0,'There is at least some source information to discuss.'],['Open items visible',true,`${g.open.length} question(s) remain visible for discussion.`]]}
+ if(choice==='estimate'){rows=[['Scope / deliverables',!g.open.some(q=>/scope|deliverables/i.test(q.title)), 'Confirm what is included before estimating.'],['Budget / commercial context',!g.open.some(q=>/budget/i.test(q.title)),'A budget range helps shape an appropriate estimate.'],['Timeline',!g.open.some(q=>/deadline|timeline/i.test(q.title)),'Confirm timing and dependencies.'],['Acceptance criteria',!g.open.some(q=>/success|acceptance/i.test(q.title)),'Define what completion means.']];headline='Estimate readiness';}
+ if(choice==='commit'){rows=[['Critical open decisions',g.criticalOpen.length===0,`${g.criticalOpen.length} high-impact question(s) are still open.`],['Scope / deliverables',!g.open.some(q=>/scope|deliverables/i.test(q.title)),'Scope must be bounded.'],['Budget',!g.open.some(q=>/budget/i.test(q.title)),'Commercial terms must be understood.'],['Timeline',!g.open.some(q=>/deadline|timeline/i.test(q.title)),'Delivery expectations must be clear.'],['Acceptance criteria',!g.open.some(q=>/success|acceptance/i.test(q.title)),'Sign-off conditions should be agreed.'],['Approver',!g.open.some(q=>/approver|decision owner/i.test(q.title)),'Identify who can approve the work.']];headline='Commitment readiness';}
+ ready=rows.every(r=>r[1]);
+ $('gateReport').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b>${headline}</b><span class="status ${ready?'ok':'warn'}">${ready?'CHECKS PASSED':'DECISIONS OPEN'}</span></div><p class="sub" style="margin:7px 0 10px">${ready?'The selected readiness checks have passed based on the information entered. This is not a guarantee.':'Do not treat the project as fully ready for this action until the relevant decisions are resolved.'}</p>${rows.map(r=>`<div class="ready-row"><div><b>${esc(r[0])}</b><small>${esc(r[2])}</small></div><span class="status ${r[1]?'ok':'warn'}">${r[1]?'PASS':'OPEN'}</span></div>`).join('')}<p class="sub" style="margin-top:10px">This gate checks only the listed conditions. Legal, security, safety, technical feasibility and other domain-specific checks may also be required.</p>`;
+}
+$('gateChoice').onchange=renderGate;$('backQuestions').onclick=()=>go(3);$('toBrief').onclick=()=>{buildBrief();go(5)};
+function buildBrief(){
+ const title=$('projectTitle').value.trim()||'Untitled project';
+ const fmt=a=>a.length?a.map(x=>'- '+x).join('\n'):'- None recorded';
+ const explicit=reqs.filter(r=>r.status==='explicit'),inferred=reqs.filter(r=>r.status==='inferred'),conflicts=reqs.filter(r=>r.status==='conflict');
+ const qlines=questions.map(q=>`- [${q.status.toUpperCase()}] ${q.title}: ${q.answer||q.question}`).join('\n')||'- None';
+ const evidence=explicit.map(r=>`- ${r.text}\n  Source: "${r.source}"`).join('\n')||'- None';
+ const currentGate=$('gateChoice').selectedOptions[0].textContent;
+ $('briefText').value=`${title.toUpperCase()}\nPRISMLY — TRACEABLE PROJECT BRIEF\n\nPROJECT TYPE\n${kind}\n\n1. ORIGINAL REQUEST\n${originalText}\n\n2. ADDITIONAL CONTEXT\n${projectContext||'None supplied.'}\n\n3. EXPLICIT STATEMENTS (SOURCE-BACKED)\n${evidence}\n\n4. POSSIBLE AMBIGUITIES / INFERENCES (NOT CONFIRMED)\n${fmt(inferred.map(r=>r.text))}\n\n5. POSSIBLE CONFLICTS TO REVIEW\n${fmt(conflicts.map(r=>r.text))}\n\n6. DECISIONS & CLARIFICATION STATUS\n${qlines}\n\n7. READINESS REVIEW\nSelected action: ${currentGate}\nOpen decisions: ${questions.filter(q=>q.status==='open').length}\nThis is a checklist-based indication, not an approval or guarantee.\n\n8. AGREEMENT CHECKLIST\n- Scope and exclusions confirmed\n- Deliverables and acceptance criteria agreed\n- Budget, payment and change process agreed\n- Timeline, milestones and dependencies agreed\n- Decision-maker and approval process identified\n- Risks, security and privacy needs reviewed where applicable\n\nIMPORTANT\nPrismly's current analysis is rule-based and may miss context. Explicit statements are extracted text, not independently verified facts. Inferences are suggestions. Confirm every requirement with the relevant parties before relying on this brief.`;
+}
+$('downloadBrief').onclick=()=>download('Prismly-Traceable-Brief.txt',$('briefText').value);$('copyBrief').onclick=()=>copy($('briefText').value);$('printBrief').onclick=()=>{let w=window.open('','_blank');if(!w){toast('Allow pop-ups to print');return}w.document.write('<pre style="white-space:pre-wrap;font:13px/1.6 Arial;padding:25px">'+esc($('briefText').value)+'</pre>');w.document.close();w.print()};
+function download(name,content){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);toast('Downloaded')}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied to clipboard')}catch(e){toast('Clipboard unavailable — select and copy manually')}}
+$('saveLocal').onclick=()=>{try{localStorage.setItem('prismly_project_v3',JSON.stringify({kind,title:$('projectTitle').value,source:originalText,context:projectContext,reqs,questions,brief:$('briefText').value}));toast('Saved in this browser')}catch(e){toast('Browser storage unavailable')}};
+$('exportData').onclick=()=>{let obj={version:3,kind,title:$('projectTitle').value,source:originalText,context:projectContext,requirements:reqs,questions,brief:$('briefText').value};download('Prismly-project-data.json',JSON.stringify(obj,null,2))};
+$('briefTab').onclick=()=>{$('briefView').classList.remove('hidden');$('changeView').classList.add('hidden');$('briefTab').classList.add('active');$('changeTab').classList.remove('active')};
+$('changeTab').onclick=()=>{$('briefView').classList.add('hidden');$('changeView').classList.remove('hidden');$('changeTab').classList.add('active');$('briefTab').classList.remove('active')};
+$('compare').onclick=()=>{
+ const newer=$('newMessage').value.trim();if(!newer){toast('Paste the updated message first');return}
+ const oldSent=originalText.split(/(?<=[.!?])\s+|[\n;]+/).map(x=>x.trim()).filter(Boolean);
+ const newSent=newer.split(/(?<=[.!?])\s+|[\n;]+/).map(x=>x.trim()).filter(Boolean);
+ const norm=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+ const oldSet=new Set(oldSent.map(norm)),newSet=new Set(newSent.map(norm));
+ const additions=newSent.filter(s=>!oldSet.has(norm(s))),same=newSent.filter(s=>oldSet.has(norm(s)));
+ const removals=oldSent.filter(s=>!newSet.has(norm(s)));
+ $('changeResults').innerHTML=`<div class="summary"><div class="stat"><strong>${additions.length}</strong><span>New / changed sentences</span></div><div class="stat"><strong>${same.length}</strong><span>Exact matches</span></div><div class="stat"><strong>${removals.length}</strong><span>Not repeated in new message</span></div><div class="stat"><strong>Review</strong><span>Human confirmation needed</span></div></div><div class="change"><b style="color:var(--green)">New or changed wording</b><br>${additions.length?additions.map(esc).join('<br>'):'No new sentence-level wording detected.'}</div><div class="change"><b>Repeated exactly</b><br>${same.length?same.map(esc).join('<br>'):'No exact sentence matches.'}</div><div class="change"><b style="color:var(--red)">Not repeated in latest message</b><br>${removals.length?removals.map(esc).join('<br>'):'All original sentences repeated exactly.'}</div><p class="hint">Important: absence from a later message does not mean a requirement was removed. This comparison uses exact sentence matching, not semantic interpretation. Review before changing the agreed scope.</p>`;
+};
+$('restart').onclick=()=>{if(confirm('Start a new project? Export your data first if you want to keep this one.')){['projectTitle','source','context','briefText','newMessage'].forEach(id=>$(id).value='');reqs=[];questions=[];originalText='';projectContext='';go(1)}};
+</script></body></html>
