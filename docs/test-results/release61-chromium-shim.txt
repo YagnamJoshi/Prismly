@@ -1,0 +1,41 @@
+PASS: application loads (shim)
+PASS: reject punctuation-only source
+PASS: Website / software tailored prompts
+PASS: Design / creative tailored prompts
+PASS: Business service tailored prompts
+PASS: Event tailored prompts
+PASS: Research / academic tailored prompts
+PASS: Marketing / campaign tailored prompts
+PASS: Operations / process tailored prompts
+PASS: Personal / life admin tailored prompts
+PASS: Other tailored prompts
+PASS: context ambiguity
+PASS: context conflict evidence
+PASS: provenance enforcement
+PASS: conflict cannot be deleted
+PASS: cancelled resolution stays open
+PASS: reasoned conflict closure
+PASS: conflict reopening
+PASS: custom question creation
+PASS: custom question editing
+PASS: placeholder answers blocked
+PASS: synthetic checklist closure
+PASS: critical question blocks estimate
+PASS: execution task retained
+PASS: automatic decision completion
+PASS: reopened decision invalidates task
+PASS: execution blocked
+PASS: roadmap metadata exported
+PASS: shim reload restores brief
+PASS: JSON export includes edited brief
+PASS: JSON round trip
+PASS: stage 1 at 320px no overflow
+PASS: stage 1 at 375px no overflow
+PASS: stage 1 at 768px no overflow
+PASS: stage 1 at 1280px no overflow
+PASS: stage 5 at 320px no overflow
+PASS: stage 5 at 375px no overflow
+PASS: stage 5 at 768px no overflow
+PASS: stage 5 at 1280px no overflow
+PASS: no uncaught browser errors
+PASS: 40 browser assertions

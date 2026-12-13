@@ -1,40 +1,50 @@
-# Prismly — Evidence-first Project Clarity
+# Prismly Release 7.0 (Round 3 Final) — Trust & Reliability Update
 
-Prismly is a browser-based prototype that helps turn incomplete client requests into a more traceable project brief. It distinguishes source-backed statements from inferred ambiguity, highlights missing information, supports clarification decisions, and provides a checklist-based readiness review before estimating or committing to work.
+Evidence-first project clarity and readiness, a standalone academic prototype.
 
-## Run the project
-1. Extract the ZIP archive.
-2. Open `Prismly/index.html` in a modern web browser.
-3. Paste the original client request.
-4. Select **Analyse request** and review the findings.
-5. Work through the clarification questions and readiness gate.
-6. Generate and export the project brief.
+**Project team:** Niddhi Agarwal · Yagnam Sanket Joshi · Siddhi Singh
 
-No installation, backend, API key, or external library is required for this prototype.
+## Start
 
-## Main capabilities
-- Project-type selection and original request input.
-- Rule-based extraction of source statements with evidence snippets.
-- Separate labels for explicit, inferred, unknown, and possible conflict findings.
-- Keyword-based ambiguity checks for vague wording.
-- Prioritised clarification questions with answer and status tracking.
-- Different readiness checks for discussion, estimation, and commitment.
-- Editable traceable brief with text download, copy, and print.
-- Basic sentence-level comparison of a later client message.
-- JSON export and optional browser-local save.
+Extract this ZIP. Open `index.html` in a modern browser. No server, account, API key or package installation is required to use the app. For predictable browser storage, serve the directory over localhost (Python: `python -m http.server 8000`) and open `http://localhost:8000/`. The standalone file uses browser-dependent file-origin storage. Export JSON backups regularly.
 
-## Technology
-- HTML5 for structure.
-- CSS3 for responsive layout and visual design.
-- Vanilla JavaScript for application logic and interactive state.
-- Browser APIs: localStorage, Blob, URL object URLs, clipboard (where permitted), and print.
-- Rule-based keyword/pattern matching; no hosted AI model is integrated.
+1. Choose a request type and enter the original request and optional context.
+2. Review evidence and rule-based ambiguity/conflict candidates. Resolve or dismiss conflicts with a reason.
+3. Answer relevant clarification questions, including custom questions.
+4. Review checklist readiness for discussion, estimation or commitment. This is not independent approval.
+5. Generate or edit the brief, compare updated wording, and manage the decision-linked roadmap. Export the brief, roadmap or project JSON. Import JSON using the header control.
 
-## Important limitations
-This is a prototype, not a production-grade requirements engineering platform. Rule-based analysis may miss paraphrases, context, negation, sarcasm, implicit requirements, domain-specific terminology, and subtle contradictions. The conflict detector checks only a small set of predefined opposing patterns. The scope comparison uses exact sentence matching and is not semantic. Readiness checks are starter checklists, not legal, commercial, security, safety, or technical approval. The user must verify findings with the client.
+## Development and tests
 
-## Publishing
-- **Working public URL:** Not published yet. Deploy the `Prismly` folder using a static host such as Netlify Drop: https://app.netlify.com/drop
-- **Source repository:** Not published yet. Create a public GitHub repository and push the contents of this package; instructions are in `Submission_Documents/REPOSITORY_AND_DEPLOYMENT.md`.
+Requirements for development only: Node.js 18+ (22 used), Python 3, Playwright and Chromium.
 
-Do not submit a made-up URL. Replace the placeholders in `Submission_Documents/SUBMISSION_LINKS.md` after publishing.
+```sh
+python tests/qa_check.py
+node tests/logic_regression.js
+pip install playwright
+playwright install chromium
+python tests/browser_journey.py
+python tests/final_ui.py
+```
+
+The browser test normally serves the app over HTTP and tests localStorage across a real browser restart. A `PRISMLY_SHIM=1` environment variable selects the explicitly qualified in-memory storage test. `CHROMIUM_EXECUTABLE` optionally selects an installed Chromium binary. See `docs/TESTING.md` and `docs/test-results/` for actual results.
+
+## Limitations
+
+This release is deterministic rule-based software, not semantic AI. Detection remains approximate, and passing a readiness checklist does not verify the truth or sufficiency of stakeholder agreements. JSON import is schema-checked but is not authenticated or encrypted. Storage and downloads are plaintext. Use non-sensitive data on shared devices. Concurrent-tab protection is best-effort, not transactional. One active project is supported. No multi-user collaboration, document ingestion, general dependency graph, cloud sync, or semantic change impact exists. More work is needed for specialist domains, accessibility, security review and production deployment.
+
+See `RELEASE_NOTES.md`, `docs/PRODUCT_REPORT.md`, and `docs/FINAL_HANDOFF.md`.
+
+## Round 3 final additions
+Developed by Team 1272250903 — Niddhi Agarwal, Yagnam Sanket Joshi, Siddhi Singh.
+
+- Persistent Light, Dark and System appearance modes; system mode responds to OS changes.
+- First-use guide, prioritized questions, live decision counts, cue-to-question navigation.
+- Personal planning estimates have a distinct checklist: spending, approver and the third personal prompt are optional at estimate level, not at commitment.
+- Editable/removable custom roadmap tasks, automatic progress display, metadata and backup restoration.
+- Clear/reset checks for concurrent storage changes.
+
+Current verification: static QA passed; 20 logic assertions passed; 50 focused Chromium assertions passed using simulated storage. The expanded full journey reached 39 passing assertions before stalling during the export/import portion; it did not complete. Earlier Release 6.1 logs are historical, not final-version evidence. Real-origin browser restart, independent user testing, clipboard/print and hosted deployment remain unverified. No published URLs or event-window eligibility are asserted.
+
+## Deployment
+Copy these files into your existing repository. Enable GitHub Pages from the branch containing `index.html` at its root. Open the published address in a private window. See `SUBMISSION_CHECKLIST.md` for final live checks.

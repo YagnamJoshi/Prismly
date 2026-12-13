@@ -1,0 +1,21 @@
+PASS: budget range
+PASS: equivalent duration
+PASS: currency distinction
+PASS: role-specific access example
+PASS: both evidence statements
+PASS: case-sensitive identifiers
+PASS: punctuation-only source rejected
+PASS: unrelated negation does not suppress timing or scope
+PASS: context ambiguity
+PASS: mentioned but unknown topics still asked
+PASS: placeholder blocked
+PASS: missing scope cannot pass
+PASS: critical unresolved approver blocks estimate
+PASS: execution task always retained
+PASS: reopening decision resets task
+PASS: custom question accepts text
+PASS: edited source is not original evidence
+PASS: export schema contains restoration state
+PASS: personal estimate has tailored mandatory decisions
+PASS: storage changed externally cannot be overwritten
+PASS: 20 logic assertions

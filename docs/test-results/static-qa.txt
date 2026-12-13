@@ -1,0 +1,1 @@
+PASS: HTML parser, JavaScript syntax, Release 6 safeguards, domain filtering and feature hooks

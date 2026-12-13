@@ -1,0 +1,51 @@
+PASS: dark mode
+PASS: light mode
+PASS: system mode
+PASS: cue navigation
+PASS: custom task
+PASS: edit task
+PASS: delete task
+PASS: custom task in backup
+PASS: custom task restored
+PASS: light step 1 at 320px
+PASS: light step 1 at 375px
+PASS: light step 1 at 768px
+PASS: light step 1 at 1280px
+PASS: light step 2 at 320px
+PASS: light step 2 at 375px
+PASS: light step 2 at 768px
+PASS: light step 2 at 1280px
+PASS: light step 3 at 320px
+PASS: light step 3 at 375px
+PASS: light step 3 at 768px
+PASS: light step 3 at 1280px
+PASS: light step 4 at 320px
+PASS: light step 4 at 375px
+PASS: light step 4 at 768px
+PASS: light step 4 at 1280px
+PASS: light step 5 at 320px
+PASS: light step 5 at 375px
+PASS: light step 5 at 768px
+PASS: light step 5 at 1280px
+PASS: dark step 1 at 320px
+PASS: dark step 1 at 375px
+PASS: dark step 1 at 768px
+PASS: dark step 1 at 1280px
+PASS: dark step 2 at 320px
+PASS: dark step 2 at 375px
+PASS: dark step 2 at 768px
+PASS: dark step 2 at 1280px
+PASS: dark step 3 at 320px
+PASS: dark step 3 at 375px
+PASS: dark step 3 at 768px
+PASS: dark step 3 at 1280px
+PASS: dark step 4 at 320px
+PASS: dark step 4 at 375px
+PASS: dark step 4 at 768px
+PASS: dark step 4 at 1280px
+PASS: dark step 5 at 320px
+PASS: dark step 5 at 375px
+PASS: dark step 5 at 768px
+PASS: dark step 5 at 1280px
+PASS: no page errors
+PASS: 50 assertions
